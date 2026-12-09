@@ -1,0 +1,13 @@
+{
+  "name": "gabinete-97",
+  "version": "2.0.0",
+  "description": "Gabinete 97 — Simulador político brasileiro multi-cargos e multi-estados",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "private": true,
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  }
+}

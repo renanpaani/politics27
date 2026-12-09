@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Politics 27 — Simulador Político Brasileiro</title>
+  <meta name="description" content="Construa sua carreira política brasileira em campanhas, eleições e mandatos no Politics 27.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Politics 27">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:url" content="https://gabinete97.vercel.app/">
+  <meta property="og:title" content="Politics 27 — Simulador Político Brasileiro">
+  <meta property="og:description" content="Construa sua carreira política brasileira em campanhas, eleições e mandatos no Politics 27.">
+  <meta property="og:image" content="https://gabinete97.vercel.app/og-image.png">
+  <meta property="og:image:secure_url" content="https://gabinete97.vercel.app/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Politics 27 — Simulador Político Brasileiro">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Politics 27 — Simulador Político Brasileiro">
+  <meta name="twitter:description" content="Construa sua carreira política brasileira em campanhas, eleições e mandatos no Politics 27.">
+  <meta name="twitter:image" content="https://gabinete97.vercel.app/og-image.png">
+  <meta name="theme-color" content="#0f766e">
+  <link rel="apple-touch-icon" href="/og-image.png">
+  <link rel="icon" type="image/png" href="/og-image.png">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f766e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='29' font-weight='700' text-anchor='middle' fill='white'%3EP27%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/theme-2026.css">
+</head>
+<body>
+
+  <!-- BOOT -->
+  <section id="boot-screen" class="screen boot-screen">
+    <div class="boot-frame">
+      <pre id="boot-text"></pre>
+      <button id="boot-skip" class="win-btn boot-skip">Pular</button>
+    </div>
+  </section>
+
+  <!-- LOGIN -->
+  <section id="login-screen" class="screen login-screen title-screen hidden">
+    <div class="win-window login-box">
+      <div class="win-body login-body">
+        <div class="login-logo">
+          <span class="logo-g">POLITICS</span><span class="logo-97">27</span>
+        </div>
+        <div class="login-form">
+          <button id="login-btn" class="win-btn primary">Jogar</button>
+          <button id="login-continue-btn" class="win-btn hidden" type="button">Continuar salvo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARGO E TERRITÓRIO -->
+  <section id="setup-screen" class="screen setup-screen hidden">
+    <div class="win-window setup-box">
+      <div class="win-title">
+        <span>Carreira Política — Politics 27</span>
+        <span class="win-title-btns"><button class="win-close" data-noop>×</button></span>
+      </div>
+      <div class="win-body setup-body">
+        <h2>Escolha o modo, cargo e território</h2>
+        <div class="mode-switch" id="mode-switch">
+          <button class="mode-btn selected" data-mode="career" type="button">
+            <b>Modo Carreira</b>
+            <small>Construa sua trajetória por meio de eleições e disputas partidárias.</small>
+          </button>
+        </div>
+        <div id="challenge-banner" class="challenge-banner hidden"></div>
+        <p class="identity-label">Dificuldade:</p>
+        <div id="difficulty-grid" class="difficulty-grid"></div>
+        <p class="identity-label">Cargo político:</p>
+        <div id="role-grid" class="role-grid"></div>
+        <div id="territory-section">
+          <p class="identity-label">Estado / Território:</p>
+          <div id="territory-grid" class="territory-grid"></div>
+        </div>
+        <div class="identity-footer">
+          <span id="setup-summary" class="muted">Selecione o cargo e o estado para seguir.</span>
+          <button id="setup-continue" class="win-btn primary" type="button">Continuar</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTIFICAÇÃO DA CANDIDATURA -->
+  <section id="identity-screen" class="screen identity-screen hidden">
+    <div class="win-window identity-box">
+      <div class="win-title">
+        <span>Identificação — Politics 27</span>
+        <span class="win-title-btns"><button class="win-close" data-noop>×</button></span>
+      </div>
+      <div class="win-body identity-body">
+        <h2 id="identity-heading">Quem vai assumir?</h2>
+        <p class="muted">O sistema precisa do nome, partido e retrato 3x4 para emitir o crachá e a ficha funcional.</p>
+        <label class="identity-name">Nome no crachá
+          <input id="identity-name" maxlength="28" autocomplete="off" placeholder="Digite seu nome">
+        </label>
+        <p class="identity-label">Partido político (ordenado por filiação/força no território):</p>
+        <div id="party-grid" class="party-grid"></div>
+        <p class="identity-label">Escolha o retrato 3x4 do crachá:</p>
+        <div id="avatar-grid" class="avatar-grid"></div>
+        <div class="identity-footer">
+          <span id="identity-hint" class="muted">A foto e o partido serão usados no painel, no jornal e na apuração.</span>
+          <div style="display:flex;gap:6px">
+            <button id="identity-back" class="win-btn" type="button">Voltar</button>
+            <button id="identity-continue" class="win-btn primary" type="button">Iniciar carreira</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESKTOP -->
+  <main id="desktop" class="desktop hidden">
+    <div id="desktop-icons" class="desktop-icons"></div>
+    <div id="windows-layer" class="windows-layer"></div>
+    <div id="notes-layer" class="notes-layer" aria-label="Post-its do gabinete"></div>
+    <aside id="panel" class="panel" aria-label="Painel do mandato"></aside>
+    <div id="assessor" class="assessor" role="button" tabindex="0" aria-label="Abrir dicas do Assistente"></div>
+    <div id="taskbar" class="taskbar"></div>
+  </main>
+
+  <!-- MODAIS -->
+  <div id="modal-layer" class="modal-layer"></div>
+
+  <!-- FINAL -->
+  <section id="ending-screen" class="screen ending-screen hidden"></section>
+
+  <script src="js/data-core.js"></script>
+  <script src="js/data-maps.js"></script>
+  <script src="js/data-parties.js"></script>
+  <script src="js/data-portraits.js"></script>
+  <script src="js/data-journal.js"></script>
+  <script src="js/data-events.js"></script>
+  <script src="js/data-emails-a.js"></script>
+  <script src="js/data-emails-b.js"></script>
+  <script src="js/data-emails-extra-2027.js"></script>
+  <script src="js/data-emails-extra-2028.js"></script>
+  <script src="js/data-emails-extra-2029.js"></script>
+  <script src="js/data-emails-extra-2030.js"></script>
+  <script src="js/data-email-slots.js"></script>
+  <script src="js/data-crises.js"></script>
+  <script src="js/data-territories.js"></script>
+  <script src="js/data-roles.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/engine.js"></script>
+  <script src="js/ui-portraits.js"></script>
+  <script src="js/ui-core.js"></script>
+  <script src="js/ui-desktop.js"></script>
+  <script src="js/ui-apps.js"></script>
+  <script src="js/vendor/qrcode-generator.js"></script>
+  <script src="js/ui-feedback.js"></script>
+  <script src="js/ui-tutorial.js"></script>
+  <script src="js/ui-notes.js"></script>
+  <script src="js/ui-debate.js"></script>
+  <script src="js/ui-turn.js"></script>
+  <script src="js/career.js"></script>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
